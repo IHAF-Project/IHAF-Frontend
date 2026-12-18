@@ -24,6 +24,7 @@ import aadhar from "../../Assets/aadhar card.JPG";
 import { useEffect } from "react";
 import { uploadToCloudinary } from "../../config/cloudinary";
 import DeleteIcon from "../Icons/DeleteIcon";
+import { constituenciesByDistrict } from "./constituencies";
 
 function JionMember() {
   const { _id } = useParams();
@@ -52,7 +53,8 @@ function JionMember() {
     bloodGroup: "",
     religion: "",
     address: "",
-    state: "Tamil Nadu",
+    // empty until the user picks one: District and Constituency stay locked until then
+    state: "",
     constituency: "",
     district: "",
     aadharCardURL: null,
@@ -105,6 +107,7 @@ function JionMember() {
     "Karur",
     "Krishnagiri",
     "Madurai",
+    "Mayiladuthurai",
     "Nagapattinam",
     "Namakkal",
     "Nilgiris",
@@ -145,6 +148,7 @@ function JionMember() {
     "கரூர்",
     "கிருஷ்ணகிரி",
     "மதுரை",
+    "மயிலாடுதுறை",
     "நாகபட்டினம்",
     "நாமக்கல்",
     "நீலகிரி",
@@ -168,265 +172,6 @@ function JionMember() {
     "வேலூர்",
     "விழுப்புரம்",
     "விருதுநகர்",
-  ];
-
-  const TamilNadulist = [
-    "Gummidi",
-    "Ponneri",
-    "Tiruttani",
-    "Thiruvallur",
-    "Poonamallee",
-    "Avadi",
-    "Maduravoyal",
-    "Ambattur",
-    "Madavaram",
-    "Thiruvottiyur",
-    "Ramakrishnan Ngar",
-    "Perambur",
-    "Kolathur",
-    "Villivakkam",
-    "Thiru-Vi-Ka-Nagar",
-    "Egmore",
-    "Royapuram",
-    "Harbour",
-    "Chepauk-Thiruvalikeni",
-    "Thousand Lights",
-    "Anna Nagar",
-    "Virugampakkam",
-    "saidapet",
-    "Thiyagarayangar",
-    "Mylapore",
-    "Velachery",
-    "Shozhinganallur",
-    "Alandur",
-    "Sriperumbudur",
-    "pallavram",
-    "Thambaram",
-    "Chengalpattu",
-    "Thiruporur",
-    "cheyyur",
-    "Madurantakam",
-    "Kancheepuram",
-    "Arakkonam",
-    "Sholinghur",
-    "Katpadi",
-    "Ranipet",
-    "Arcot",
-    "Vellore",
-    "Anaikattu",
-    "Kilvaithinankuppam",
-    "Gudiyattam",
-    "Vaniyambadi",
-    "Ambur",
-    "Jolarpet",
-    "Tirupattur",
-    "Uthangarai",
-    "Bargur",
-    "Krishnagiri",
-    "Veppanahalli",
-    "Hosur",
-    "Thalli",
-    "Palacode",
-    "Pennagaram",
-    "Dharmapuri",
-    "Pappireddipatti",
-    "Harur",
-    "Chengam",
-    "tiruvannamalai",
-    "Kilpennathur",
-    "Kalasapakkam",
-    "Polur",
-    "Arani",
-    "Cheyyar",
-    "Vandavasi",
-    "Gingee",
-    "Mailam",
-    "Tindivanam",
-    "Vanur",
-    "Villupuram",
-    "Vikravandi",
-    "Tirukkoyilur",
-    "Ulundurpettai",
-    "Rishivandiyam",
-    "Sankarapuram",
-    "Kallakurichi",
-    "Gangavalli",
-    "Attur",
-    "Yercaud",
-    "Omalur",
-    "Mettur",
-    "Edappadi",
-    "Sankari",
-    "Salem(West)",
-    "Salem(North)",
-    "Salem(South)",
-    "Veerapandi",
-    "Rasipuram",
-    "Senthamagalam",
-    "Namakkal",
-    "Paramathi-Vellur",
-    "Tiruchengodu",
-    "Kumarapalayam",
-    "Erode(East)",
-    "Erode(West)",
-    "Modakkurichi",
-    "Dharapuram",
-    "Kangayam",
-    "Perundurai",
-    "Bhavani",
-    "Anthiyur",
-    "GobiChettipalayam",
-    "Bhavanisagar",
-    "Udhagamandalam",
-    "Gudalur",
-    "Mettuppalayam",
-    "Avanashi",
-    "Tiruppur(North)",
-    "Tiruppur(South)",
-    "Palladam",
-    "Sulur",
-    "Kavundampalayam",
-    "Coimbatore(North)",
-    "Thondamuthur",
-    "Coimbatore(South)",
-    "Singanallur",
-    "Kinathukadavu",
-    "Pollachi",
-    "Valaparai",
-    "Udumalaipettai",
-    "Madathukulam",
-    "Palani",
-    "Oddanchatram",
-    "Athoor",
-    "Nilakottai",
-    "Natham",
-    "Dindigul",
-    "Vedasandur",
-    "Aravakurichi",
-    "Karur",
-    "Krishnarayapuram",
-    "Kulithalai",
-    "Manappari",
-    "Srirangam",
-    "Tiruchirappali(West)",
-    "Tiruchirappali(East)",
-    "Thiruverumbur",
-    "Lalgudi",
-    "Manachanallur",
-    "Musiri",
-    "Thuraiyur",
-    "Perambalur",
-    "Kunnam",
-    "Ariyalur",
-    "Jayankondam",
-    "Tittakudi",
-    "Vriddachalam",
-    "Neyveli",
-    "Panruti",
-    "Cuddalore",
-    "Kurinjipadi",
-    "Bhuvanagiri",
-    "Chidambaram",
-    "Kattumannarkoil",
-    "Sirkazhi",
-    "Mayiladuthurai",
-    "Poompuhar",
-    "Nagapattinam",
-    "Kilvelur",
-    "Vedaranyam",
-    "Mannargudi",
-    "Thiruvarur",
-    "Nannilam",
-    "Thiruvidaimarudur",
-    "Kumbakonam",
-    "Papanasam",
-    "Thiruvaiyaru",
-    "Thanjavur",
-    "Orathanadu",
-    "Pattukottai",
-    "Peravurani",
-    "Gandarvakkottai",
-    "Viralimalai",
-    "Pudukkoati",
-    "Thirumayam",
-    "Alangudi",
-    "Aranthangi",
-    "Karaikudi",
-    "Tiruppattur",
-    "Sivaganga",
-    "Manamadurai",
-    "Melur",
-    "Madurai East",
-    "Sholavandan",
-    "Madurai North",
-    "Madurai South",
-    "Madurai Central",
-    "Madurai West",
-    "Thiruparankundram",
-    "Thirumangalam",
-    "Usilampatti",
-    "Andipatti",
-    "Periyakulam",
-    "Bodinayakanur",
-    "Cumbum",
-    "Rajapalayam",
-    "Srivilliputhur",
-    "Sattur",
-    "Sivalkasi",
-    "Virudhunagar",
-    "Aruppukkottai",
-    "Tiruchuli",
-    "Paramakudi",
-    "Tiruvadanai",
-    "Ramanathapuram",
-    "Mudthukulathur",
-    "Vilathikulam",
-    "Thoothukkudi",
-    "Tiruchendur",
-    "Srivaikuntam",
-    "Ottapidaram",
-    "Kovilpatti",
-    "SankaranKovil",
-    "Vasudevanallur",
-    "Kadayanallur",
-    "Tenkasi",
-    "Alangulam",
-    "Ambasamurdram",
-    "Palayamkottai",
-    "Nanguneri",
-    "Radhapuram",
-    "Kanniyakumari",
-    "Nagercoil",
-    "Colachal",
-    "Padmanabhapuram",
-    "Vilavancode",
-    "Killiyoor",
-  ];
-
-  const puducheryList = [
-    "Mannadipet",
-    "Thirubhuvanai (SC)",
-    "Ossudu (SC)",
-    "Mangalam",
-    "Villianur",
-    "Ozhukarai",
-    "Kadirgamam",
-    "Indira Nagar",
-    "Thattanchavady",
-    "Kamaraj Nagar",
-    "Lawspet",
-    "Kalapet",
-    "Muthialpet",
-    "Raj Bhavan",
-    "Oupalam",
-    "Orleampeth",
-    "Nellithope",
-    "Mudaliarpet",
-    "Ariankuppam",
-    "Manavely",
-    "Embalam (SC)",
-    "Nettapakkam (SC)",
-    "Bahour",
   ];
 
   const puducherrydistricts = ["Puducherry", " Karaikal", "Mahe", "Yanam"];
@@ -469,13 +214,53 @@ function JionMember() {
   const [isInputValid, setIsInputValid] = useState(true);
   let member;
 
-  const [selectedState, setSelectedState] = useState("");
+  // State -> District -> Constituency: each list only has options once the one before it is chosen.
+  const districtOptions =
+    formData.state === "TamilNadu"
+      ? Districts
+      : formData.state === "Puducherry"
+      ? puducherrydistricts
+      : [];
 
-  const handleStateChange = (e) => {
-    const { value } = e.target;
-    setSelectedState(value);
-    handleFormChange(e);
+  // Constituencies of the selected district. In Tamil the district select holds the Tamil
+  // name, so map it back to the English name (same position in both lists) to look it up.
+  const tamilDistrictIndex = tamilNaduDistrictsInTamil.indexOf(formData.district);
+  const districtKey = (
+    tamilDistrictIndex >= 0
+      ? tamilNaduDistricts[tamilDistrictIndex]
+      : formData.district || ""
+  ).trim();
+  const constituencyOptions = constituenciesByDistrict[districtKey] || [];
+
+  // The field the user has to fill before this one, or null when nothing is missing.
+  const missingBefore = (field) => {
+    if (!formData.state) return "state";
+    if (field === "constituency" && !formData.district) return "district";
+    return null;
   };
+  const pickFirstMessage = {
+    state: tamilLanguage
+      ? "முதலில் உங்கள் மாநிலத்தைத் தேர்ந்தெடுக்கவும்"
+      : "Please select your State first",
+    district: tamilLanguage
+      ? "முதலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்"
+      : "Please select your District first",
+  };
+  // Opening a locked select (click, or Space/Enter/arrows) shows why it's locked and
+  // moves focus to the field to fill first. Other keys (Tab, Shift+Tab) work as usual.
+  const SELECT_OPEN_KEYS = [" ", "Enter", "ArrowDown", "ArrowUp"];
+  const guardSelect = (field) => (e) => {
+    const missing = missingBefore(field);
+    if (!missing || (e.type === "keydown" && !SELECT_OPEN_KEYS.includes(e.key))) return;
+    e.preventDefault();
+    toast.warn(pickFirstMessage[missing], {
+      position: toast.POSITION.TOP_RIGHT,
+      toastId: `pick-${missing}-first`, // repeated clicks don't stack toasts
+    });
+    document.getElementsByName(missing)[0]?.focus();
+  };
+  const lockedStyle = (field) =>
+    missingBefore(field) ? { opacity: 0.6, cursor: "not-allowed" } : undefined;
 
   useEffect(() => {
     if (localmid) {
@@ -583,6 +368,10 @@ function JionMember() {
       setformData({
         ...formData,
         [name]: value,
+        // a constituency belongs to one district, and a district to one state:
+        // clear the dependent choices so a stale one can't be submitted
+        ...(name === "state" && { district: "", constituency: "" }),
+        ...(name === "district" && { constituency: "" }),
       });
     }
     console.log("formdata", formData);
@@ -1103,7 +892,7 @@ function JionMember() {
                           <div className="data5 dist">
                             <select
                               name="state"
-                              onChange={handleStateChange}
+                              onChange={handleFormChange}
                               className="text-area-address"
                               value={formData.state || ""}
                             >
@@ -1136,15 +925,19 @@ function JionMember() {
                                 value={formData.district || ""}
                                 name="district"
                                 onChange={handleFormChange}
+                                onMouseDown={guardSelect("district")}
+                                onKeyDown={guardSelect("district")}
+                                style={lockedStyle("district")}
                                 className="text-area-address"
                               >
                                 <option value="">
-                                  {t("JionMemberShip.16")}
+                                  {missingBefore("district")
+                                    ? tamilLanguage
+                                      ? "முதலில் மாநிலத்தைத் தேர்ந்தெடுக்கவும்"
+                                      : "Select state first"
+                                    : t("JionMemberShip.16")}
                                 </option>
-                                {(selectedState === "TamilNadu"
-                                  ? Districts
-                                  : puducherrydistricts
-                                ).map((option) => (
+                                {districtOptions.map((option) => (
                                   <option key={option} value={option}>
                                     {option}
                                   </option>
@@ -1174,14 +967,26 @@ function JionMember() {
                             value={formData.constituency || ""}
                             onChange={handleFormChange}
                             name="constituency"
+                            onMouseDown={guardSelect("constituency")}
+                            onKeyDown={guardSelect("constituency")}
+                            style={lockedStyle("constituency")}
                             className="text-area-address"
                           >
-                            <option value="">Select a city</option>
-                            {(selectedState === "TamilNadu"
-                              ? TamilNadulist
-                              : puducheryList
-                            ).map((constituency, index) => (
-                              <option key={index} value={constituency}>
+                            <option value="">
+                              {missingBefore("constituency") === "state"
+                                ? tamilLanguage
+                                  ? "முதலில் மாநிலத்தைத் தேர்ந்தெடுக்கவும்"
+                                  : "Select state first"
+                                : missingBefore("constituency") === "district"
+                                ? tamilLanguage
+                                  ? "முதலில் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்"
+                                  : "Select district first"
+                                : tamilLanguage
+                                ? "தொகுதியைத் தேர்ந்தெடுக்கவும்"
+                                : "Select Constituency"}
+                            </option>
+                            {constituencyOptions.map((constituency) => (
+                              <option key={constituency} value={constituency}>
                                 {constituency}
                               </option>
                             ))}
