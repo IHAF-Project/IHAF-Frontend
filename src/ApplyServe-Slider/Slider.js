@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './Slider.css';
 import { useTranslation } from 'react-i18next';
 import ar from '../images/tri.png'
-import surya from '../images/bg-modi 1 (2).png'
+import surya from '../images/surya-avatar.png'
 import law1 from '../images/law1.jpg'
 import law2 from '../images/law2.jpg'
 
